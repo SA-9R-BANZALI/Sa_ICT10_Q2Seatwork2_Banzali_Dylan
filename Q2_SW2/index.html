@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calcugrader</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
+    <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+
+    <!-- Poppins Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --green-dark: #0b3d0b;
+            --green-medium: #2e8b57;
+            --green-light: #9acd32;
+            --green-very-light: #e8f5e9;
+            --gold-accent: #d4af37;
+        }
+
+        body {
+            background-color: var(--green-dark);
+            font-family: 'Poppins', Arial, sans-serif;
+            font-size: 1.2rem; /* increased from 1rem */
+        }
+
+        .container {
+            max-width: 600px;
+            margin-top: 30px;
+            margin-bottom: 50px;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 100, 0, 0.1);
+        }
+
+        h1 {
+            color: var(--green-medium);
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: bold;
+            font-size: 2.4rem; /* was 2rem */
+        }
+
+        h2 {
+            color: var(--green-light);
+            margin-top: 20px;
+            margin-bottom: 15px;
+            font-size: 1.6rem; /* was 1.4rem */
+        }
+
+        .form-control {
+            margin-bottom: 15px;
+            border: 1px solid var(--green-medium);
+            font-size: 1.1rem; /* was 1rem */
+        }
+
+        .form-control:focus {
+            border-color: var(--green-dark);
+            box-shadow: 0 0 0 0.25rem rgba(34, 139, 34, 0.25);
+        }
+
+        .btn-primary {
+            background-color: var(--green-medium);
+            border-color: var(--green-medium);
+            width: 100%;
+            padding: 12px; /* slightly larger button */
+            margin-top: 20px;
+            font-weight: bold;
+            font-size: 1.2rem; /* was 1rem */
+        }
+
+        .btn-primary:hover {
+            background-color: var(--green-light);
+            border-color: var(--green-light);
+        }
+
+        #student_info {
+            font-size: 1.4rem; /* was 1.2rem */
+            font-weight: bold;
+            color: var(--green-dark);
+            margin-top: 30px;
+            padding: 15px;
+            background-color: var(--green-very-light);
+            border-left: 5px solid var(--green-medium);
+            border-radius: 5px;
+        }
+
+        #summary {
+            background-color: white;
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            font-family: monospace;
+            font-size: 1.1rem; /* slightly bigger */
+        }
+
+        #output {
+            font-size: 1.5rem; /* was 1.3rem */
+            color: var(--green-medium);
+            font-weight: bold;
+            text-align: center;
+            margin-top: 20px;
+            padding: 15px;
+            background-color: rgba(144, 238, 144, 0.3);
+            border-radius: 5px;
+        }
+
+        .input-group-text {
+            background-color: var(--green-medium);
+            color: white;
+            border: 1px solid var(--green-medium);
+            min-width: 100px; /* slightly wider */
+            font-size: 1.1rem; /* was 1rem */
+        }
+
+        .grades-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .grade-input-group {
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Student Grade Calculator</h1>
+        
+        <div class="mb-3">
+            <div class="input-group">
+                <span class="input-group-text">First Name</span>
+                <input type="text" class="form-control" id="first_name">
+            </div><br>
+            
+            <div class="input-group">
+                <span class="input-group-text">Last Name</span>
+                <input type="text" class="form-control" id="last_name">
+            </div>
+        </div>
+
+        <h2>Enter your grades:</h2>
+        
+        <div class="grades-container">
+            <div class="grade-input-group">
+                <div class="input-group">
+                    <span class="input-group-text">Science</span>
+                    <input type="text" class="form-control" id="science" placeholder="Grade">
+                </div>
+            </div>
+            
+            <div class="grade-input-group">
+                <div class="input-group">
+                    <span class="input-group-text">Math</span>
+                    <input type="text" class="form-control" id="math" placeholder="Grade">
+                </div>
+            </div>
+            
+            <div class="grade-input-group">
+                <div class="input-group">
+                    <span class="input-group-text">Dylology</span>
+                    <input type="text" class="form-control" id="dylology" placeholder="Grade">
+                </div>
+            </div>
+            
+            <div class="grade-input-group">
+                <div class="input-group">
+                    <span class="input-group-text">Filipino</span>
+                    <input type="text" class="form-control" id="filipino" placeholder="Grade">
+                </div>
+            </div>
+            
+            <div class="grade-input-group">
+                <div class="input-group">
+                    <span class="input-group-text">ICT</span>
+                    <input type="text" class="form-control" id="ict" placeholder="Grade">
+                </div>
+            </div>
+            
+            <div class="grade-input-group">
+                <div class="input-group">
+                    <span class="input-group-text">PE</span>
+                    <input type="text" class="form-control" id="pe" placeholder="Grade">
+                </div>
+            </div>
+        </div>
+        
+        <button class="btn btn-primary" type="submit" py-click="general_weighted_average">Calculate GWA</button>
+        
+        <div id="student_info"></div>
+        <pre id="summary"></pre>
+        <div id="output"></div>
+    </div>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="py" src="main.py"></script>
+</body>
+</html>
+</html>
